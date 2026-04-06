@@ -28,8 +28,20 @@
  */
 
 // ❌ any 사용 금지 — 아래 두 줄을 올바른 타입으로 교체하세요.
-export type FieldConfig = any; // TODO
+export type FieldConfig = {
+    type: 'text' | 'select' | 'checkbox';
+    name: string;
+    label: string;
+    required?: boolean;
+    placeholder?: string;
+    maxLength?: number;
+    options?: { label: string; value: string }[];
+};
 
 export type FormValues = Record<string, string | boolean>;
 
-export type FormState<T> = any; // TODO
+export type FormState<T> = {
+    values: T;
+    errors: Partial<Record<keyof T, string>>;
+    isSubmitting: boolean;
+}

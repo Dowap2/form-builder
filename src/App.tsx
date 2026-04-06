@@ -1,7 +1,7 @@
-import React from 'react';
-import { FieldConfig, FormValues } from './types';
-import { useForm } from './hooks/useForm';
-import FormRenderer from './components/FormRenderer';
+import React from "react";
+import { FieldConfig, FormValues } from "./types";
+import { useForm } from "./hooks/useForm";
+import FormRenderer from "./components/FormRenderer";
 
 /**
  * 이 파일은 useForm + FormRenderer의 사용 예시입니다.
@@ -11,29 +11,29 @@ import FormRenderer from './components/FormRenderer';
 
 const FIELDS: FieldConfig[] = [
   {
-    type: 'text',
-    name: 'username',
-    label: '이름',
-    placeholder: '이름을 입력하세요',
+    type: "text",
+    name: "username",
+    label: "이름",
+    placeholder: "이름을 입력하세요",
     required: true,
-    maxLength: 20,
+    maxLength: 20
   },
   {
-    type: 'select',
-    name: 'role',
-    label: '역할',
+    type: "select",
+    name: "role",
+    label: "역할",
     required: true,
     options: [
-      { label: '관리자', value: 'admin' },
-      { label: '사용자', value: 'user' },
-    ],
+      { label: "관리자", value: "admin" },
+      { label: "사용자", value: "user" }
+    ]
   },
   {
-    type: 'checkbox',
-    name: 'agree',
-    label: '이용약관에 동의합니다',
-    required: true,
-  },
+    type: "checkbox",
+    name: "agree",
+    label: "이용약관에 동의합니다",
+    required: true
+  }
 ];
 
 type MyFormValues = FormValues & {
@@ -43,20 +43,25 @@ type MyFormValues = FormValues & {
 };
 
 const INITIAL_VALUES: MyFormValues = {
-  username: '',
-  role: '',
-  agree: false,
+  username: "",
+  role: "",
+  agree: false
 };
 
 export default function App() {
-  const { formState, register, handleSubmit } = useForm<MyFormValues>(FIELDS, INITIAL_VALUES);
+  const { formState, register, handleSubmit } = useForm<MyFormValues>(
+    FIELDS,
+    INITIAL_VALUES
+  );
 
   const handleChange = (name: string, value: string | boolean) => {
-    register(name as keyof MyFormValues).onChange(value as MyFormValues[keyof MyFormValues]);
+    register(name as keyof MyFormValues).onChange(
+      value as MyFormValues[keyof MyFormValues]
+    );
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: '40px auto', padding: '0 16px' }}>
+    <div style={{ maxWidth: 480, margin: "40px auto", padding: "0 16px" }}>
       <h1>회원 등록</h1>
       <FormRenderer
         fields={FIELDS}
@@ -65,10 +70,10 @@ export default function App() {
         onChange={handleChange}
       />
       <button
-        onClick={handleSubmit((values) => alert(JSON.stringify(values, null, 2)))}
+        onClick={handleSubmit(values => alert(JSON.stringify(values, null, 2)))}
         disabled={formState.isSubmitting}
       >
-        {formState.isSubmitting ? '처리 중...' : '제출'}
+        {formState.isSubmitting ? "처리 중..." : "제출"}
       </button>
     </div>
   );

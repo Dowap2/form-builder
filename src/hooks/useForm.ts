@@ -32,5 +32,10 @@ export function useForm<T extends FormValues>(
   initialValues: T,
 ) {
   // TODO: 구현하세요
+  const [formState, setFormState] = useState<FormState<T>>({
+    values: initialValues,
+    errors: {},
+    isSubmitting: false,
+      })
   throw new Error('useForm is not implemented');
 }

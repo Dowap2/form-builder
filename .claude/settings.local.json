@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(kill %1)",
+      "Read(//tmp/**)",
+      "Bash(npx tsc:*)",
+      "Bash(node /Users/ohkyungtae/Desktop/react/ts-form-builder/node_modules/typescript/lib/tsserver.js)",
+      "Bash(node -e \"require\\('/Users/ohkyungtae/Desktop/react/ts-form-builder/node_modules/typescript/lib/tsserver.js'\\)\")",
+      "Bash(npm install:*)"
+    ]
+  }
+}

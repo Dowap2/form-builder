@@ -1,11 +1,11 @@
-import React from 'react';
-import TextField from './fields/TextField';
-import SelectField from './fields/SelectField';
-import CheckboxField from './fields/CheckboxField';
-// TODO: FieldConfig를 import하세요
+import React from "react";
+import TextField from "./fields/TextField";
+import SelectField from "./fields/SelectField";
+import CheckboxField from "./fields/CheckboxField";
+import type { FieldConfig } from "../types/index";
 
 type FormRendererProps = {
-  fields: any[]; // TODO: FieldConfig[]로 변경하세요
+  fields: FieldConfig[]; 
   values: Record<string, string | boolean>;
   errors: Record<string, string | undefined>;
   onChange: (name: string, value: string | boolean) => void;
@@ -24,13 +24,54 @@ type FormRendererProps = {
  *
  * 각 컴포넌트의 props 타입은 fields/ 디렉토리의 컴포넌트를 참고하세요.
  */
-export default function FormRenderer({ fields, values, errors, onChange }: FormRendererProps) {
+export default function FormRenderer({
+  fields,
+  values,
+  errors,
+  onChange
+}: FormRendererProps) {
   return (
     <form>
-      {fields.map((field) => {
-        // TODO: field.type에 따라 분기하여 렌더링하세요
-        // 각 컴포넌트에 key={field.name}을 반드시 추가하세요
-        return null;
+      {fields.map(field => {
+        const raw = values[field.name];
+        switch (field.type) {
+          case 'text':
+            return (
+              <TextField
+                key={field.name}
+                name={field.name}
+                label={field.label}
+                placeholder={field.placeholder}
+                maxLength={field.maxLength}
+                value={typeof raw === 'string' ? raw : ''}
+                error={errors[field.name]}
+                onChange={v => onChange(field.name, v)}
+              />
+            );
+          case 'select':
+            return (
+              <SelectField
+                key={field.name}
+                name={field.name}
+                label={field.label}
+                options={field.options ?? []}
+                value={typeof raw === 'string' ? raw : ''}
+                error={errors[field.name]}
+                onChange={v => onChange(field.name, v)}
+              />
+            );
+          case 'checkbox':
+            return (
+              <CheckboxField
+                key={field.name}
+                name={field.name}
+                label={field.label}
+                checked={typeof raw === 'boolean' ? raw : false}
+                error={errors[field.name]}
+                onChange={v => onChange(field.name, v)}
+              />
+            );
+        }
       })}
     </form>
   );

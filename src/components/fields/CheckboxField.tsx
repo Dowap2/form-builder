@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 type CheckboxFieldProps = {
   name: string;
@@ -8,7 +8,13 @@ type CheckboxFieldProps = {
   onChange: (value: boolean) => void;
 };
 
-export default function CheckboxField({ name, label, checked, error, onChange }: CheckboxFieldProps) {
+export default function CheckboxField({
+  name,
+  label,
+  checked,
+  error,
+  onChange
+}: CheckboxFieldProps) {
   return (
     <div>
       <label>
@@ -16,7 +22,7 @@ export default function CheckboxField({ name, label, checked, error, onChange }:
           id={name}
           type="checkbox"
           checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
+          onChange={e => onChange(e.target.checked)}
         />
         {label}
       </label>
