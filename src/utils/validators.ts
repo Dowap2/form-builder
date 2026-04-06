@@ -20,7 +20,18 @@ import { FieldConfig } from '../types';
  */
 
 export function validateField(field: FieldConfig, value: string | boolean): string | null {
-  // TODO: 구현하세요
+  switch (field.type) {
+    case 'text':
+      if (field.required && value === '') return '이름은 필수 필드입니다.';
+      if (field.maxLength && typeof value === 'string' && value.length > field.maxLength) return `최대 ${field.maxLength}자까지 입력할 수 있습니다.`;
+      return null;
+    case 'select':
+      if (field.required && value === '') return '역할은 필수 필드입니다.';
+      return null;
+    case 'checkbox':
+      if (field.required && value === false) return '이용약관은은 필수 필드입니다.';
+      return null;
+  }
   return null;
 }
 
@@ -28,6 +39,11 @@ export function validateForm(
   fields: FieldConfig[],
   values: Record<string, string | boolean>,
 ): Record<string, string> {
-  // TODO: 구현하세요
-  return {};
+  return fields.reduce((acc, field) => {
+    const error = validateField(field, values[field.name]);
+    if (error) {
+      acc[field.name] = error;
+    }
+    return acc;
+  }, {} as Record<string, string>);
 }

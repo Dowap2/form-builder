@@ -36,6 +36,61 @@ export function useForm<T extends FormValues>(
     values: initialValues,
     errors: {},
     isSubmitting: false,
-      })
-  throw new Error('useForm is not implemented');
+  });
+
+  const register = useCallback(
+    (name: keyof T) => {
+      return {
+        value: formState.values[name],
+        onChange: (value: T[keyof T]) => {
+          setFormState((prev) => {
+            const nextErrors = { ...prev.errors };
+            delete nextErrors[name];
+
+            return {
+              ...prev,
+              values: { ...prev.values, [name]: value } as T,
+              errors: nextErrors,
+            };
+          });
+        },
+      };
+    },
+    [formState.values],
+  );
+
+  const handleSubmit = useCallback((onSubmit: (values: T) => void) => {
+    return async () => {
+      const errors = validateForm(fields, formState.values);
+      if (Object.keys(errors).length > 0) {
+        const typedErrors = errors as Partial<Record<keyof T, string>>;
+        setFormState((prev) => ({
+          ...prev,
+          errors: typedErrors,
+        }));
+        return;
+      }
+      setFormState((prev) => ({
+        ...prev,
+        isSubmitting: true,
+      }));
+      await onSubmit(formState.values);
+      setFormState((prev) => ({
+        ...prev,
+        isSubmitting: false,
+      }));
+    };
+  }, [fields, formState.values]);
+
+  const setError = useCallback((name: keyof T, message: string) => {
+    setFormState((prev) => ({
+      ...prev,
+      errors: {
+        ...prev.errors,
+        [name]: message,
+      },
+    }));
+  }, []);
+
+  return { formState, register, handleSubmit, setError };
 }
